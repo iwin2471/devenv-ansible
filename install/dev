@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+
+sudo pacman -S --needed base-devel
+git clone https://aur.archlinux.org/paru.git ~/paru
+pushd ~/paru
+makepkg -si
+popd
+
+paru -S --noconfirm --needed gimp tldr go fzf rofi-wayland btop bc stylua
+go install github.com/air-verse/air@latest
+paru -S love --noconfirm --needed
+paru -S ttf-font-awesome waybar ttf-jetbrains-mono-nerd ttf-nerd-fonts-symbols --noconfirm
+paru -S hyprlock --noconfirm --needed
+paru -S ghostty --noconfirm
+paru -S hyprpaper hyprshot --noconfirm
+paru -Syu wlogout-git --noconfirm --needed
+
+paru -S ffmpeg aalib ascii-image-converter-bin --noconfirm
+
