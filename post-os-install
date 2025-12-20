@@ -1,0 +1,17 @@
+#!/usr/bin/env zsh
+source utils
+
+zsh ./install-dependencies
+
+update_files $DEV_ENV/env/.config $XDG_CONFIG_HOME
+update_files $DEV_ENV/env/.local $HOME/.local
+update_files $DEV_ENV/env/.zshrc $HOME/.zshrc
+update_files $DEV_ENV/env/.zprofile $HOME/.zprofile
+
+source $HOME/.local/personal/path
+
+mkdir -p $HOME/.local/bin
+
+hyprctl reload
+
+# rg --files -g '*.conf' ~/dotfiles/.config | xargs -I{} cp --parents {} ~/.config

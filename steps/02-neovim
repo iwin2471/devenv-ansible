@@ -5,11 +5,16 @@ sudo pacman -S --noconfirm neovim lua51 luarocks
 rm -rf $HOME/enviroment/harpoon
 rm -rf $HOME/enviroment/plenary.nvim
 
-git clone https://github.com/ThePrimeagen/harpoon.git $HOME/personal/harpoon
-cd $HOME/personal/harpoon
+
+cd $HOME/enviroment
+
+git clone https://github.com/ThePrimeagen/harpoon.git
+git clone https://github.com/nvim-lua/plenary.nvim.git
+
+cd harpoon
 git fetch
 git checkout harpoon2
 
-git clone https://github.com/nvim-lua/plenary.nvim.git $HOME/personal/plenary.nvim
+
 
 sudo luarocks install luacheck

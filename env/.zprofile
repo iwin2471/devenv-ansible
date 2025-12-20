@@ -18,30 +18,3 @@ bindkey -s '\eh' "tmux-sessionizer -s 0\n"
 bindkey -s '\et' "tmux-sessionizer -s 1\n"
 bindkey -s '\en' "tmux-sessionizer -s 2\n"
 bindkey -s '\es' "tmux-sessionizer -s 3\n"
-
-
-addToPath() {
-    if [[ "$PATH" != *"$1"* ]]; then
-        export PATH=$PATH:$1
-    fi
-}
-
-addToPathFront() {
-    if [[ ! -z "$2" ]] || [[ "$PATH" != *"$1"* ]]; then
-        export PATH=$1:$PATH
-    fi
-}
-
-addToPathFront $HOME/.local/.npm-global/bin
-addToPathFront $HOME/.local/apps
-addToPathFront $HOME/.local/scripts
-addToPathFront $HOME/.local/bin
-addToPathFront $HOME/.local/npm/bin
-addToPath $HOME/.local/personal
-addToPathFront $N_PREFIX/bin/
-addToPathFront $HOME/.local/apps/
-
-addToPathFront $HOME/.deno/bin
-addToPath $HOME/.cargo/bin
-addToPath $HOME/.npm-global/bin
-
