@@ -1,0 +1,6 @@
+#!/user/bin/env bash
+
+
+curl -fsS https://dl.brave.com/install.sh | sh
+
+curl https://cursor.com/install -fsS | bash
