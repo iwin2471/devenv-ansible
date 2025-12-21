@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+#!/usr/bin/env zsh
 
 log() {
     if [[ $dry_run == "1" ]]; then
