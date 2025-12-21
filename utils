@@ -41,3 +41,10 @@ copy() {
         cp $1 $2
     fi
 }
+
+copy_directory() {
+    log "copying directory: $1 to $2"
+    if [[ $dry_run == "0" ]]; then
+        cp -r $1 $2
+    fi
+}

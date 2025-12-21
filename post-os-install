@@ -1,10 +1,11 @@
 #!/usr/bin/env zsh
 source utils
+DEV_ENV=${0:A:h}
 
 zsh ./install-dependencies
 
-update_files $DEV_ENV/env/.config $XDG_CONFIG_HOME
-update_files $DEV_ENV/env/.local $HOME/.local
+copy_directory $DEV_ENV/env/.config $HOME/
+copy_directory $DEV_ENV/env/.local $HOME/
 update_files $DEV_ENV/env/.zshrc $HOME/.zshrc
 update_files $DEV_ENV/env/.zprofile $HOME/.zprofile
 
