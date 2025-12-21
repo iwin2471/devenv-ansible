@@ -6,8 +6,8 @@ zsh ./install-dependencies
 
 copy_directory $DEV_ENV/env/.config $HOME/
 copy_directory $DEV_ENV/env/.local $HOME/
-update_files $DEV_ENV/env/.zshrc $HOME/.zshrc
-update_files $DEV_ENV/env/.zprofile $HOME/.zprofile
+copy $DEV_ENV/env/.zshrc $HOME/.zshrc
+copy $DEV_ENV/env/.zprofile $HOME/.zprofile
 
 source $HOME/.config/personal/path
 

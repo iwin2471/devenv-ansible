@@ -17,12 +17,12 @@ update_files() {
             directory=${2%/}/${c#./}
             log "    removing: rm -rf $directory"
 
-            if [[ $dry_run == "0" ]]; then
+            if [[ ${dry_run:-0} != "1" ]]; then
                 rm -rf $directory
             fi
 
             log "    copying env: cp $c $2"
-            if [[ $dry_run == "0" ]]; then
+            if [[ ${dry_run:-0} != "1" ]]; then
                 cp -r ./$c $2
             fi
         done
@@ -33,18 +33,27 @@ update_files() {
 
 copy() {
     log "removing: $2"
-    if [[ $dry_run == "0" ]]; then
-        rm $2
+    if [[ ${dry_run:-0} != "1" ]]; then
+        rm -f $2
     fi
     log "copying: $1 to $2"
-    if [[ $dry_run == "0" ]]; then
+    if [[ ${dry_run:-0} != "1" ]]; then
         cp $1 $2
     fi
 }
 
 copy_directory() {
-    log "copying directory: $1 to $2"
-    if [[ $dry_run == "0" ]]; then
-        cp -r $1 $2
+    local src=$1
+    local dest=$2
+    local target_dir=${dest%/}/$(basename $src)
+    
+    log "removing existing: rm -rf $target_dir"
+    if [[ ${dry_run:-0} != "1" ]]; then
+        rm -rf $target_dir
+    fi
+    
+    log "copying directory: $src to $dest"
+    if [[ ${dry_run:-0} != "1" ]]; then
+        cp -r $src $dest
     fi
 }
