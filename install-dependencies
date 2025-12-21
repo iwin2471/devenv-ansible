@@ -1,12 +1,17 @@
 #!/usr/bin/env zsh
-script_dir=${0:A:h}
+script_dir="$(cd "$(dirname "$0")" && pwd)"
 
-installs=(${(on)"$script_dir"/installs/*(.N)})
 
-for s in $installs; do
+installs=()
+if [[ -d "$script_dir/installs" ]]; then
+  while IFS= read -r file; do
+    installs+=("$file")
+  done < <(find "$script_dir/installs" -maxdepth 1 -type f | sort -r)
+fi
+
+for s in "${installs[@]}"; do
   base=${s:t}
 
-  # grep 필터 (grep 변수가 비어있으면 필터 안 함)
   if [[ -n $grep ]] && ! print -r -- "$base" | grep -q -- "$grep"; then
     log "grep \"$grep\" filtered out $s"
     continue
@@ -14,14 +19,12 @@ for s in $installs; do
 
   log "running script: $s"
 
-  # dry-run이면 실행은 건너뜀
   [[ $dry_run == 0 ]] || continue
 
-  # 확장자 기반으로 인터프리터 선택 (권한 필요 없음)
   case "$base" in
     (*.zsh)  zsh  "$s" ;;
     (*.bash) bash "$s" ;;
     (*.sh)   sh   "$s" ;;
-    (*)      zsh  "$s" ;;  # 확장자 없으면 기본 zsh로
+    (*)      zsh  "$s" ;; 
   esac
 done
