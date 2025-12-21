@@ -8,7 +8,7 @@ update_files $DEV_ENV/env/.local $HOME/.local
 update_files $DEV_ENV/env/.zshrc $HOME/.zshrc
 update_files $DEV_ENV/env/.zprofile $HOME/.zprofile
 
-source $HOME/.local/personal/path
+source $HOME/.config/personal/path
 
 mkdir -p $HOME/.local/bin
 

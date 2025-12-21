@@ -17,7 +17,7 @@ addToPathFront $HOME/.local/apps
 addToPathFront $HOME/.local/scripts
 addToPathFront $HOME/.local/bin
 addToPathFront $HOME/.local/npm/bin
-addToPath $HOME/.local/personal
+# addToPath $HOME/.local/personal
 addToPathFront $N_PREFIX/bin/
 addToPathFront $HOME/.local/apps/
 
