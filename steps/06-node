@@ -1,7 +1,7 @@
 #!/user/bin/env bash
 
 
-pacman -S --needed --noconfirm node npm
+paru -S --needed --noconfirm node npm
 npm config set prefix ~/.local/npm
 npm i -g n
 n lts
